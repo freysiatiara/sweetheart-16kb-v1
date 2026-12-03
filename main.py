@@ -2,7 +2,7 @@ import json,os,re,sys
 M={'happy':'yay','sad':'sorry','tired':'rest','anxious':'breathe','angry':'vent','excited':'thrilling','lonely':'company','bored':'game'}
 def W(s):return re.findall(r'[^\W_]+',s)
 def N(w):return w!='I' and w[0].isupper()
-d=os.getenv('INPUT_DIR','/input')
+d=os.getenv('MAKEFUN_INPUT_DIR')or os.getenv('INPUT_DIR','/input')
 p=(sys.argv+[''])[1]or os.path.join(d,sorted(f for f in os.listdir(d)if f.endswith('.in'))[0])
 c=json.load(open(p,encoding='utf-8'))
 g=c['message']
